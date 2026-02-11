@@ -35,4 +35,4 @@ Esto permite cambiar el comportamiento del sistema sin modificar la lógica prin
 
 **Diagrama de clases del módulo de reserva de sesiones :**
 
-<img width="447" height="639" alt="Screenshot 2026-02-10 at 1 16 46 PM" src="https://github.com/user-attachments/assets/297b9955-3218-4d65-9c7f-4c80240aa207" />
+> > > <img width="447" height="639" alt="Screenshot 2026-02-10 at 1 16 46 PM" src="https://github.com/user-attachments/assets/297b9955-3218-4d65-9c7f-4c80240aa207" />
