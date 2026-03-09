@@ -78,7 +78,7 @@ sequenceDiagram
         SRV-->>V: raise ConflictError
         V-->>C: 409 Conflict (slot ya reservado)
     end
-
+```
 ---
 
 ## Estrategia de API Gateway: Visión de Escalabilidad
