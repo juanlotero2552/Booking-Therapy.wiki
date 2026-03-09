@@ -78,3 +78,32 @@ sequenceDiagram
         SRV-->>V: raise ConflictError
         V-->>C: 409 Conflict (slot ya reservado)
     end
+
+---
+
+## Estrategia de API Gateway: Visión de Escalabilidad
+
+El sistema está preparado para integrarse con un API Gateway que centralice:
+
+| Función | Beneficio |
+|---------|-----------|
+| **Autenticación centralizada** | El gateway valida tokens JWT antes de llegar a nuestros servicios |
+| **Rate limiting** | Protección contra abusos (ej: 5 intentos de signup/minuto) |
+| **Enrutamiento** | `api/agenda/*` → Agenda Service, `api/auth/*` → Auth Service |
+| **Transformación de protocolos** | WebSocket para notificaciones en tiempo real |
+
+### ¿Por qué nuestra arquitectura facilita esto?
+- Cada módulo tiene boundaries claros (carpetas separadas)
+- Usamos inyección de dependencias (factories)
+- Las URLs están prefijadas (`/api/agenda/`, `/api/auth/`)
+
+### Ejemplo de configuración futura con Kong
+```yaml
+routes:
+  - path: /api/agenda/appointments/
+    rate_limit: 100/minute
+    auth: jwt_required
+  
+  - path: /api/auth/signup/
+    rate_limit: 5/minute  # Prevenir spam
+    auth: none
