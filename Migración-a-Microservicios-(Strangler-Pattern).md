@@ -62,7 +62,7 @@ server {
 
 ---
 
-## 📊 Diagrama de Arquitectura
+## Diagrama de Arquitectura
 
 ```mermaid
 flowchart LR
