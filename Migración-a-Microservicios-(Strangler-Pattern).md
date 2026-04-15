@@ -1,4 +1,3 @@
-# Migración a Microservicios (Strangler Pattern)
 
 ## Módulo Estrangulado: Pagos
 
