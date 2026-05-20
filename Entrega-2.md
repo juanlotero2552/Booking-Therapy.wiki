@@ -2,57 +2,7 @@
 
 
 ## 1. Diagrama General de Arquitectura (AWS + Nginx + Flask + Broker)
-
-```mermaid
-flowchart TB
-    USER[Usuario / Cliente Web]
-
-    subgraph AWS[AWS EC2 - Docker Compose]
-
-        FRONT[Frontend React + Vite]
-
-        NGINX[Nginx API Gateway]
-
-        DJANGO[Django Monolito API v1]
-
-        subgraph MICROSERVICES[Microservicios Flask]
-            PAYMENTS[Payments Service Flask API v2]
-            AGENDA[Agenda Service Flask API v2]
-        end
-
-        subgraph ASYNC[Comunicación Asíncrona]
-            REDIS[(Redis Broker)]
-            CELERY[Celery Worker]
-            PAYMENTS_CONSUMER[Payments Consumer]
-            AGENDA_CONSUMER[Agenda Consumer]
-        end
-
-        subgraph DATABASES[Bases de Datos PostgreSQL]
-            DB_MAIN[(vis_vitalis_db)]
-            DB_PAY[(vis_payments_db)]
-            DB_AGENDA[(vis_agenda_db)]
-        end
-    end
-
-    USER --> FRONT
-    FRONT --> NGINX
-
-    NGINX --> DJANGO
-    NGINX --> PAYMENTS
-    NGINX --> AGENDA
-
-    DJANGO --> DB_MAIN
-
-    PAYMENTS --> DB_PAY
-    AGENDA --> DB_AGENDA
-
-    DJANGO --> REDIS
-    REDIS --> CELERY
-    REDIS --> PAYMENTS_CONSUMER
-    REDIS --> AGENDA_CONSUMER
-
-    AGENDA --> PAYMENTS
-```
+<img width="1320" height="1026" alt="IMG_9930" src="https://github.com/user-attachments/assets/7978247c-22fa-4d4c-9a48-fc67a93ebe24" />
 
 ---
 
